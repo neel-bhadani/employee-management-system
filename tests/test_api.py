@@ -27,6 +27,18 @@ class Directory(unittest.TestCase):
         self.assertEqual(status[0], expected, raw)
         return raw.decode() if path == '.csv' else json.loads(raw)
 
+    def test_lifecycle(self):
+        created = self.call("", "POST", self.data, 201)
+        path = "/" + str(created["id"])
+        self.assertEqual(self.call(path), created)
+        self.call(path, "PUT", dict(self.data, full_name="Casey Smith"))
+        app.store.initialize()
+        self.assertEqual(self.call()[0]["full_name"], "Casey Smith")
+        self.call(path, "DELETE")
+        app.store.initialize()
+        self.call(path, expected=404)
+        self.assertEqual(len(self.call()), 20)
+
     def test_registration(self):
         self.assertEqual(self.call('', 'POST', self.data, 201)['employee_code'], 'EMP-021')
 
