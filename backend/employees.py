@@ -42,3 +42,10 @@ def create(db, data):
 
 def listing(db):
     return [dict(row) for row in db.execute('SELECT * FROM employees ORDER BY id DESC')]
+
+
+def details(db, key):
+    row = db.execute('SELECT * FROM employees WHERE id=?', (key,)).fetchone()
+    if row is None:
+        raise LookupError('Employee not found')
+    return dict(row)
