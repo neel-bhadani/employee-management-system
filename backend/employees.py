@@ -38,3 +38,7 @@ def create(db, data):
     values = ','.join('?' for _ in FIELDS)
     return dict(db.execute(f'INSERT INTO employees ({columns}) VALUES ({values}) RETURNING *',
                            validate(data)).fetchone())
+
+
+def listing(db):
+    return [dict(row) for row in db.execute('SELECT * FROM employees ORDER BY id DESC')]
