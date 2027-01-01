@@ -11,3 +11,9 @@ function selectRows(rows, {search, department, status, sort, direction}) {
 function paginate(rows, page, size = 8) {
   return rows.slice((page - 1) * size, page * size)
 }
+
+function statistics(rows) {
+  const active = rows.filter(r => r.employment_status === 'Active').length
+  return {Employees: rows.length, Active: active, Inactive: rows.length - active,
+    Departments: new Set(rows.map(r => r.department)).size}
+}
