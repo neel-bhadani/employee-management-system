@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>People · Employee directory</title>
+<link rel="stylesheet" href="/style.css">
+<header><strong>◈ &nbsp;People</strong><span>Workspace &nbsp; / &nbsp; Directory</span></header>
+<main>
+<div class="line"><h1>Team overview</h1><div><a href="/api/employees.csv">↓ Export CSV</a>
+<button class="primary" id="add">＋ Add employee</button></div></div>
+<section id="stats" aria-label="Summary"></section>
+<section class="recent"><strong>Recently added</strong><div id="recent"></div></section>
+<section class="panel">
+<h2>Employee directory</h2>
+<div class="filters">
+<input type="search" id="search" aria-label="Search employees" placeholder="Search name, code, role, phone or email">
+<select id="department" aria-label="Department"></select>
+<select id="status" aria-label="Status"><option value="">All statuses</option><option>Active</option><option>Inactive</option></select>
+<select id="sort" aria-label="Sort by"><option value="id">Registration</option><option value="full_name">Name</option><option value="salary">Salary</option><option value="joining_date">Joining date</option></select>
+<button id="direction" aria-label="Reverse sorting">↓</button><button id="clear">Clear filters</button>
+</div>
+<table><thead><tr><th>Employee / ID</th><th>Contact</th><th>Department / Role</th><th>Joined</th><th>Salary</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p id="empty" hidden>No employees match this view.</p>
+<footer><span id="pages"></span><button id="prev">Previous</button><button id="next">Next</button></footer>
+</section>
+<p id="loading" role="status">Loading…</p>
+<p id="error" role="alert"></p>
+</main>
+<dialog aria-labelledby="title">
+<div class="line"><h2 id="title"></h2><button id="close" aria-label="Close">✕</button></div>
+<div id="content"></div>
+<form id="editor">
+<label>Full name<input required name="full_name" maxlength="150"></label>
+<label>Email<input required name="email" type="email"></label>
+<label>Phone number<input required name="phone_number" type="tel" pattern="[+]?[0-9]{7,15}" title="7–15 digits and optional leading +"></label>
+<label>Department<input required name="department" list="teams"></label>
+<datalist id="teams"></datalist>
+<label>Designation<input required name="designation"></label>
+<label>Joining date<input required name="joining_date" type="date"></label>
+<label>Annual salary (USD)<input required name="salary" type="number" min="0" max="999999999.99" step="0.01"></label>
+<label>Status<select name="employment_status"><option>Active</option><option>Inactive</option></select></label>
+</form>
+<p id="problem" role="alert"></p>
+<footer><button id="cancel">Cancel</button><button id="save" class="primary" form="editor">Save employee</button><button id="remove" class="danger">Delete</button></footer>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="/query.js"></script><script src="/ui.js"></script>
+</html>
