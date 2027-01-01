@@ -64,3 +64,16 @@ def delete(db, key):
     if not db.execute('DELETE FROM employees WHERE id=?', (key,)).rowcount:
         raise LookupError('Employee not found')
     return {'deleted': key}
+
+
+def export(db):
+    import csv
+    import io
+    output = io.StringIO()
+    writer = csv.writer(output)
+    keys = ['id', 'employee_code', *FIELDS, 'created_at', 'updated_at']
+    writer.writerow(keys)
+    for row in listing(db):
+        writer.writerow("'" + v if isinstance(v, str) and v.startswith(('=', '+', '-', '@'))
+                        else v for v in (row[k] for k in keys))
+    return output.getvalue()
