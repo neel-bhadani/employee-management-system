@@ -16,3 +16,7 @@ test('combined',()=>assert.deepEqual(ids({search:'ash',department:'Sales',status
 test('sorting',()=>assert.deepEqual(ids({sort:'salary',direction:-1}),[2,0,1]))
 test('pagination',()=>assert.deepEqual(paginate(rows,2,2),[rows[2]]))
 test('statistics',()=>assert.deepEqual(statistics(rows),{Employees:3,Active:2,Inactive:1,Departments:2}))
+test('decimal salary',()=> {
+  const pay = [{...rows[0],salary:10.11},{...rows[1],salary:10.2}]
+  assert.equal(selectRows(pay,{search:'',sort:'salary',direction:1})[0].salary,10.11)
+})
