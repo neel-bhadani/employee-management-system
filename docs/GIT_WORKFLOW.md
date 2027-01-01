@@ -68,3 +68,7 @@ For a confirmed empty remote, publish the root commit as main with
 Publish the completed local main as a review branch with
 `git push origin main:refs/heads/review/directory`.
 Open a PR with `gh pr create --base main --head review/directory`. Describe CRUD, persistence, test results, limits and verified screenshots. Review gh pr diff and gh pr checks, check repository rules and mergeability, then use gh pr merge NUMBER --merge. Keep branches. Fetch and fast-forward local main. Verify with gh pr list --state all and gh pr list --state merged. Record the URL and repeat installation and tests from a new GitHub clone.
+
+## Follow-up branch
+
+feature/browser-verification starts at local main 16f1805. It remains unmerged for GitHub review. The earlier root-only publication example is superseded for this branch. Verify the remote history first. If the remote is empty or compatible, push the existing main and feature branches without force, then open the PR from feature/browser-verification into main. Review the workflow results and add verified evidence to the branch before merging.

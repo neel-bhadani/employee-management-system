@@ -18,3 +18,7 @@
 |Summary|Technical overview|PROJECT_SUMMARY.md|Read document|Pass|—|
 
 Provisional internal estimate only. Correctness 31/40 for verified application logic with live UI pending. Quality 24/40 for isolated tests and local history with remote workflow missing. Communication 13/20 for written guidance without screenshots or PR evidence. Total 68/100. The evaluator assigns the actual score.
+
+## Verification branch update
+
+The additional lifecycle test brings the local total to 25 passing tests. GitHub publication, PR merge and all screenshot requirements remain open. Review the workflow logs and artifact before marking any evidence complete.

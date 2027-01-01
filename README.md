@@ -63,3 +63,7 @@ Node 20+ is used only for JavaScript tests. See [test results](docs/TEST_REPORT.
 No login, audit trail or production server. Use fictional data only. Future work includes access controls, exact integer cents and server-side paging.
 
 Project owner [neel-bhadani](https://github.com/neel-bhadani) · [Target repository](https://github.com/neel-bhadani/employee-management-system). OpenAI Codex generated the implementation, tests and documentation and executed the recorded local checks and commits. No independent review is claimed.
+
+## Verification branch
+
+The [verification workflow](.github/workflows/verification.yml) runs on pull requests into main or by manual dispatch once available on the default branch. It runs the API and JavaScript suites and attempts real xterm and Chromium captures. Inspect the execution-evidence artifact and job logs together. An artifact can contain partial results after a failed job. No hosted run has been verified.
