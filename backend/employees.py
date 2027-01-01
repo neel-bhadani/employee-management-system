@@ -1,0 +1,40 @@
+import re
+from datetime import date
+
+FIELDS = 'full_name email phone_number department designation joining_date salary employment_status'.split()
+
+
+def validate(data):
+    if not isinstance(data, dict):
+        raise ValueError('Expected a JSON object')
+    data = data.copy()
+    if type(data.get('salary')) in (int, float):
+        data['salary'] = str(data['salary'])
+    for key in FIELDS:
+        value = data.get(key)
+        if not isinstance(value, str) or not 1 <= len(value.strip()) <= 150 or '\0' in value:
+            raise ValueError(f"Enter {key.replace('_', ' ')} (1–150 characters)")
+        data[key] = value.strip()
+    if not re.fullmatch(r'[^@\s]+@[^@\s.]+(?:\.[^@\s.]+)+', data['email']):
+        raise ValueError('Invalid email')
+    data['email'] = data['email'].lower()
+    if not re.fullmatch(r'\+?[0-9]{7,15}', data['phone_number']):
+        raise ValueError('Enter 7–15 digits with an optional leading +')
+    if not re.fullmatch(r'[0-9]{1,9}(?:\.[0-9]{1,2})?', data['salary']):
+        raise ValueError('Enter a nonnegative salary with up to two decimals')
+    if data['employment_status'] not in ('Active', 'Inactive'):
+        raise ValueError('Invalid status')
+    try:
+        assert_date = date.fromisoformat(data['joining_date']).isoformat()
+        if assert_date != data['joining_date']:
+            raise ValueError
+    except ValueError:
+        raise ValueError('Use a valid YYYY-MM-DD date') from None
+    return [data[k] for k in FIELDS]
+
+
+def create(db, data):
+    columns = ','.join(FIELDS)
+    values = ','.join('?' for _ in FIELDS)
+    return dict(db.execute(f'INSERT INTO employees ({columns}) VALUES ({values}) RETURNING *',
+                           validate(data)).fetchone())
