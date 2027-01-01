@@ -49,3 +49,12 @@ def details(db, key):
     if row is None:
         raise LookupError('Employee not found')
     return dict(row)
+
+
+def update(db, key, data):
+    columns = ','.join(k + '=?' for k in FIELDS)
+    result = db.execute(f'UPDATE employees SET {columns},updated_at=CURRENT_TIMESTAMP WHERE id=?',
+                        validate(data) + [key])
+    if not result.rowcount:
+        raise LookupError('Employee not found')
+    return details(db, key)
