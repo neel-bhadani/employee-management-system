@@ -1,0 +1,13 @@
+function selectRows(rows, {search, department, status, sort, direction}) {
+  const query = search.trim().toLowerCase()
+  return rows.filter(r =>
+    (!department || r.department === department) &&
+    (!status || r.employment_status === status) &&
+    [r.full_name, r.email, r.employee_code, r.designation, r.phone_number]
+      .some(field => field.toLowerCase().includes(query))
+  ).sort((a, b) => direction * String(a[sort]).localeCompare(String(b[sort]), 'en', {numeric:true}))
+}
+
+function paginate(rows, page, size = 8) {
+  return rows.slice((page - 1) * size, page * size)
+}
