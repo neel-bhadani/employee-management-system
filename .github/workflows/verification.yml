@@ -1,0 +1,40 @@
+name: Employee directory verification
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest discover -s tests -v
+      - run: node tests/query.cjs
+      - run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install playwright
+          .venv/bin/python -m playwright install --with-deps chromium
+          sudo apt-get install -y xterm xvfb xauth imagemagick
+      - run: xvfb-run -a -s '-screen 0 1800x1400x24' bash tests/capture-terminal.sh
+      - run: PYTHONPATH=. .venv/bin/python tests/browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: execution-evidence
+          path: |
+            docs/screenshots/application/*.png
+            docs/screenshots/git/*.png
+            docs/screenshots/testing/*.png
+          if-no-files-found: warn

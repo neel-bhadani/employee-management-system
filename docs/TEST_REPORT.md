@@ -33,3 +33,9 @@ Ubuntu, Python 3.14 and Node 26. Commands are in README. Python uses a temporary
 |Remote clone and PR|Accessible merged code|DNS failed|Blocked|
 
 Code review identified a risk of treating fractional salaries as strings. Numeric comparison replaced string sorting for numbers and the added regression passed. No browser result is inferred from syntax checks.
+
+## Follow-up run on feature/browser-verification
+
+17 Python tests and 8 JavaScript tests passed locally. The added lifecycle case expected the edited name after reinitialization, a 404 after deletion and 20 remaining records. All three assertions passed. The tests used temporary SQLite files and direct WSGI calls.
+
+The project virtual environment was created. DNS failure blocked the Playwright download. tests/browser.py exited at import, before opening a browser. Live startup failed at socket creation. The new workflow parsed as YAML and the terminal capture script passed bash syntax checking. Neither hosted execution nor any PNG output has been verified.
