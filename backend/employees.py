@@ -58,3 +58,9 @@ def update(db, key, data):
     if not result.rowcount:
         raise LookupError('Employee not found')
     return details(db, key)
+
+
+def delete(db, key):
+    if not db.execute('DELETE FROM employees WHERE id=?', (key,)).rowcount:
+        raise LookupError('Employee not found')
+    return {'deleted': key}
